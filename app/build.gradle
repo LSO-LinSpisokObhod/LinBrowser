@@ -8,13 +8,14 @@ android {
 
     defaultConfig {
         applicationId "ru.linapps.browser"
-        minSdk 16
+        minSdk 16          // <-- ТЕПЕРЬ ЭТО РАБОТАЕТ!
         targetSdk 34
         versionCode 1
         versionName "1.0"
 
+        // ОСТАВЛЯЕМ ТОЛЬКО 32-битную архитектуру, которая поддерживает API 16
         ndk {
-            abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+            abiFilters 'armeabi-v7a'
         }
     }
 
@@ -30,12 +31,6 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 
-    splits {
-        abi {
-            enable false
-        }
-    }
-
     applicationVariants.all { variant ->
         variant.outputs.all { output ->
             outputFileName = "LinBrowser-${variant.versionName}.apk"
@@ -44,11 +39,9 @@ android {
 }
 
 dependencies {
-    // ✅ ПРАВИЛЬНЫЕ версии GeckoView 68 (с датой сборки, как в репозитории Mozilla)
+    // ЕДИНСТВЕННАЯ зависимость GeckoView, поддерживающая API 16
     implementation 'org.mozilla.geckoview:geckoview-armeabi-v7a:68.0.20190711090008'
-    implementation 'org.mozilla.geckoview:geckoview-arm64-v8a:68.0.20190711090008'
-    implementation 'org.mozilla.geckoview:geckoview-x86:68.0.20190711090008'
-    implementation 'org.mozilla.geckoview:geckoview-x86_64:68.0.20190711090008'
     
-    implementation 'androidx.appcompat:appcompat:1.6.1'
+    // Старая версия AppCompat, совместимая с API 16 (Android 4.1)
+    implementation 'androidx.appcompat:appcompat:1.0.2'
 }
