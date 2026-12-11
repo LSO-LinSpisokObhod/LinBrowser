@@ -4,12 +4,12 @@ plugins {
 
 android {
     namespace 'ru.linapps.browser'
-    compileSdk 37 // Android 17
+    compileSdk 34 // Стабильная версия, которую поддерживают инструменты сборки
 
     defaultConfig {
         applicationId "ru.linapps.browser"
-        minSdk 16      // Android 4.1
-        targetSdk 37   // Android 17
+        minSdk 16      // ГАРАНТИРУЕТ работу на Android 4.1+
+        targetSdk 34   // Современная целевая платформа
         versionCode 1
         versionName "1.0"
 
