@@ -4,15 +4,16 @@ plugins {
 
 android {
     namespace 'ru.linapps.browser'
-    compileSdk 34 // Стабильная версия, которую поддерживают инструменты сборки
+    compileSdk 34
 
     defaultConfig {
         applicationId "ru.linapps.browser"
-        minSdk 16      // ГАРАНТИРУЕТ работу на Android 4.1+
-        targetSdk 34   // Современная целевая платформа
+        minSdk 16
+        targetSdk 34
         versionCode 1
         versionName "1.0"
 
+        // Поддержка всех архитектур (32-бит, 64-бит, эмуляторы)
         ndk {
             abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
         }
@@ -30,13 +31,14 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 
-    // Собираем один универсальный (Fat) APK
+    // Собираем один универсальный (Fat) APK со всеми архитектурами
     splits {
         abi {
             enable false
         }
     }
 
+    // Переименовываем выходной APK в LinBrowser-1.0.apk
     applicationVariants.all { variant ->
         variant.outputs.all { output ->
             outputFileName = "LinBrowser-${variant.versionName}.apk"
@@ -45,11 +47,9 @@ android {
 }
 
 dependencies {
-    // GeckoView 68.12.0 ESR для всех архитектур
-    implementation 'org.mozilla.geckoview:geckoview-omni-armeabi-v7a:68.12.0'
-    implementation 'org.mozilla.geckoview:geckoview-omni-arm64-v8a:68.12.0'
-    implementation 'org.mozilla.geckoview:geckoview-omni-x86:68.12.0'
-    implementation 'org.mozilla.geckoview:geckoview-omni-x86_64:68.12.0'
-    
+    // ✅ ОДИН универсальный пакет GeckoView 68.12.0 ESR
+    // Он уже содержит внутри себя ВСЕ архитектуры: armeabi-v7a, arm64-v8a, x86, x86_64
+    implementation 'org.mozilla.geckoview:geckoview-omni:68.12.0'
+
     implementation 'androidx.appcompat:appcompat:1.6.1'
 }
