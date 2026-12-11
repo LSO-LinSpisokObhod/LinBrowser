@@ -3,7 +3,7 @@ name: Build LinBrowser APK
 on:
   push:
     branches: [ "main", "master" ]
-  workflow_dispatch: # Позволяет запустить сборку вручную
+  workflow_dispatch:
 
 jobs:
   build:
@@ -19,21 +19,14 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
 
-    - name: Cache Gradle dependencies
-      uses: actions/cache@v4
+    # Официальный action от Gradle — сам устанавливает Gradle нужной версии
+    - name: Setup Gradle
+      uses: gradle/actions/setup-gradle@v4
       with:
-        path: |
-          ~/.gradle/caches
-          ~/.gradle/wrapper
-        key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
-        restore-keys: |
-          ${{ runner.os }}-gradle-
-
-    - name: Grant execute permission for gradlew
-      run: chmod +x gradlew
+        gradle-version: '8.5'
 
     - name: Build Release APK
-      run: ./gradlew assembleRelease --stacktrace
+      run: gradle assembleRelease --stacktrace
 
     - name: Upload APK Artifact
       uses: actions/upload-artifact@v4
