@@ -44,11 +44,11 @@ android {
 }
 
 dependencies {
-    // ✅ ПРАВИЛЬНЫЕ имена зависимостей для GeckoView 68 ESR (БЕЗ -omni!)
-    implementation 'org.mozilla.geckoview:geckoview-arm64-v8a:68.12.0'
-    implementation 'org.mozilla.geckoview:geckoview-armeabi-v7a:68.12.0'
-    implementation 'org.mozilla.geckoview:geckoview-x86:68.12.0'
-    implementation 'org.mozilla.geckoview:geckoview-x86_64:68.12.0'
+    // ✅ ПРАВИЛЬНЫЕ версии GeckoView 68 (с датой сборки, как в репозитории Mozilla)
+    implementation 'org.mozilla.geckoview:geckoview-armeabi-v7a:68.0.20190711090008'
+    implementation 'org.mozilla.geckoview:geckoview-arm64-v8a:68.0.20190711090008'
+    implementation 'org.mozilla.geckoview:geckoview-x86:68.0.20190711090008'
+    implementation 'org.mozilla.geckoview:geckoview-x86_64:68.0.20190711090008'
     
     implementation 'androidx.appcompat:appcompat:1.6.1'
 }
